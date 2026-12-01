@@ -17,90 +17,84 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
+    <ClCompile Include="KamataEngine\Adapter\Novice.cpp">
       <Filter>KamataEngine\Adapter</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\audio\Audio.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\DebugText.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\DebugText.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\DirectXCommon.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\DirectXCommon.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\scene\GameScene.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\input\Input.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\input\Input.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Model.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Model.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\Sprite.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\SafeDelete.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\TextureManager.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\Sprite.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\WinApp.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\TextureManager.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\WorldTransform.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\WinApp.h">
-      <Filter>KamataEngine\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\WorldTransform.h">
-      <Filter>KamataEngine\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\KamataEngine\Adapter\Novice.h">
+    <ClInclude Include="KamataEngine\Adapter\Novice.h">
       <Filter>KamataEngine\Adapter</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\CircleShadow.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\CircleShadow.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\DebugCamera.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\DebugCamera.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\DirectionalLight.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\DirectionalLight.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\LightGroup.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\LightGroup.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Material.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Material.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Mesh.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Mesh.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\PointLight.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\PointLight.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\SpotLight.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\SpotLight.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\StringUtility.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\StringUtility.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="..\DirectXGame\3d\Camera.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Camera.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Matrix4x4.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Matrix4x4.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector2.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector2.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector3.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector3.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector4.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector4.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\ImGuiManager.h">
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\ImGuiManager.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
   </ItemGroup>

@@ -56,24 +56,26 @@
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Develop|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
-  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Label="UserMacros">
+    <LocalKamataEngineDir>$(ProjectDir)KamataEngine\</LocalKamataEngineDir>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <OutDir>$(ProjectDir)..\Generated\Outputs\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)..\Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
-    <LibraryPath>$(ProjectDir)..\External\KamataEngine\lib\$(Configuration);$(ProjectDir)..\External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
+    <OutDir>$(ProjectDir)Generated\Outputs\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <LibraryPath>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <OutDir>$(ProjectDir)..\Generated\Outputs\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)..\Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
-    <LibraryPath>$(ProjectDir)..\External\KamataEngine\lib\$(Configuration);$(ProjectDir)..\External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
+    <OutDir>$(ProjectDir)Generated\Outputs\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <LibraryPath>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <OutDir>$(ProjectDir)..\Generated\Outputs\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)..\Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
-    <LibraryPath>$(ProjectDir)..\External\KamataEngine\lib\$(Configuration);$(ProjectDir)..\External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
+    <OutDir>$(ProjectDir)Generated\Outputs\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <LibraryPath>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -81,7 +83,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\KamataEngine\Adapter;C:\KamataEngine\External\imgui;C:\KamataEngine\External\KamataEngine\include;C:\KamataEngine\External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(LocalKamataEngineDir)Adapter;$(LocalKamataEngineDir)External\imgui;$(LocalKamataEngineDir)External\KamataEngine\include;$(LocalKamataEngineDir)External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <TreatWarningAsError>true</TreatWarningAsError>
@@ -90,16 +92,16 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\KamataEngine\External\KamataEngine\lib\$(Configuration);C:\KamataEngine\External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>KamataEngine.lib;DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy C:\KamataEngine\DirectXGame\Resources .\NoviceResources /S /E /I /D /R /Y
-xcopy C:\KamataEngine\DirectXGame\Resources "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
+      <Command>xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(ProjectDir)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"</Command>
     </PostBuildEvent>
@@ -115,7 +117,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\KamataEngine\Adapter;C:\KamataEngine\External\KamataEngine\include;C:\KamataEngine\External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(LocalKamataEngineDir)Adapter;$(LocalKamataEngineDir)External\KamataEngine\include;$(LocalKamataEngineDir)External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>MinSpace</Optimization>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -129,15 +131,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>KamataEngine.lib;DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\KamataEngine\External\KamataEngine\lib\$(Configuration);C:\KamataEngine\External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy C:\KamataEngine\DirectXGame\Resources .\NoviceResources /S /E /I /D /R /Y
-xcopy C:\KamataEngine\DirectXGame\Resources "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
+      <Command>xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(ProjectDir)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"</Command>
     </PostBuildEvent>
@@ -153,7 +155,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_WINDOWS;USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\KamataEngine\Adapter;C:\KamataEngine\External\imgui;C:\KamataEngine\External\KamataEngine\include;C:\KamataEngine\External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(LocalKamataEngineDir)Adapter;$(LocalKamataEngineDir)External\imgui;$(LocalKamataEngineDir)External\KamataEngine\include;$(LocalKamataEngineDir)External\DirectXTex\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>Disabled</Optimization>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -168,16 +170,16 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>KamataEngine.lib;DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\KamataEngine\External\KamataEngine\lib\$(Configuration);C:\KamataEngine\External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(LocalKamataEngineDir)External\KamataEngine\lib\$(Configuration);$(LocalKamataEngineDir)External\DirectXTex\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration />
     </Link>
     <PostBuildEvent>
-      <Command>xcopy C:\KamataEngine\DirectXGame\Resources .\NoviceResources /S /E /I /D /R /Y
-xcopy C:\KamataEngine\DirectXGame\Resources "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\External\KamataEngine\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders .\NoviceResources\shaders /S /E /I /D /R /Y
-xcopy C:\KamataEngine\Novice\shaders "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /D /R /Y
+      <Command>xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(ProjectDir)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)DirectXGame\Resources" "$(OutDirFullPath)NoviceResources" /S /E /I /D /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)External\KamataEngine\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(ProjectDir)NoviceResources\shaders" /S /E /I /R /Y
+xcopy "$(LocalKamataEngineDir)Novice\shaders" "$(OutDirFullPath)NoviceResources\shaders" /S /E /I /R /Y
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
 copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"</Command>
     </PostBuildEvent>
@@ -186,40 +188,38 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp" />
+    <ClCompile Include="KamataEngine\Adapter\Novice.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Quaternion.cpp" />
     <ClCompile Include="Vector3.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\DirectXGame\3d\Camera.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\StringUtility.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Matrix4x4.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector2.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector3.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector4.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\CircleShadow.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\DebugCamera.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\DirectionalLight.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\LightGroup.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Material.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Mesh.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\PointLight.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\SpotLight.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\DebugText.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\Sprite.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\2d\ImGuiManager.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\Model.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\3d\WorldTransform.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\DirectXCommon.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\SafeDelete.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\TextureManager.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\base\WinApp.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\input\Input.h" />
-    <ClInclude Include="C:\KamataEngine\DirectXGame\scene\GameScene.h" />
-    <ClInclude Include="C:\KamataEngine\Adapter\Novice.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Camera.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\StringUtility.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Matrix4x4.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector2.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector3.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\math\Vector4.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\CircleShadow.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\DebugCamera.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\DirectionalLight.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\LightGroup.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Material.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Mesh.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\PointLight.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\SpotLight.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\DebugText.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\Sprite.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\2d\ImGuiManager.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\Model.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\3d\WorldTransform.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\audio\Audio.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\DirectXCommon.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\TextureManager.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\base\WinApp.h" />
+    <ClInclude Include="KamataEngine\External\KamataEngine\include\input\Input.h" />
+    <ClInclude Include="KamataEngine\Adapter\Novice.h" />
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Quaternion.h" />
     <ClInclude Include="Vector3.h" />

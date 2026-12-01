@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local engine build output and packaged dependencies
+/Generated/
+!/KamataEngine/External/*/lib/Debug/
+!/KamataEngine/External/*/lib/Release/
+!/KamataEngine/DirectXGame/Resources/**/*.obj
