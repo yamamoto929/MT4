@@ -113,7 +113,9 @@ Quaternion Slerp(const Quaternion& q0, const Quaternion& q1, float t) {
 	Quaternion end = q1;
 	float dot=Quaternion::Dot(q0,end);
 	if (dot < 0.0f) {
-		end=Quaternion::Conjugate(end);
+		end.x=-end.x;
+		end.y=-end.y;
+		end.z=-end.z;
 		dot = -dot;
 	}
 
