@@ -126,3 +126,22 @@ Matrix4x4 DirectionToDirection(const Vector3& from, const Vector3& to) {
 
 // クォータニオンの内積
 float Quaternion::Dot(const Quaternion& q1, const Quaternion& q2) { return q1.x * q2.x + q1.y * q2.y + q1.z * q2.z + q1.w * q2.w; }
+
+Quaternion Slerp(const Quaternion& q0, const Quaternion& q1, float t) {
+	Quaternion end = q1;
+	float dot = Quaternion::Dot(q0, end);
+	if (dot < 0.0f) {
+		end.x = -end.x;
+		end.y = -end.y;
+		end.z = -end.z;
+		end.w = -end.w;
+		dot = -dot;
+	}
+
+	float theta = std::acos(dot);
+
+	float scale0 = std::sin((1.0f - t) * theta) / std::sin(theta);
+	float scale1 = std::sin(t * theta) / std::sin(theta);
+
+	return {scale0 * q0.x + scale1 * end.x, scale0 * q0.y + scale1 * end.y, scale0 * q0.z + scale1 * end.z, scale0 * q0.w + scale1 * end.w};
+}

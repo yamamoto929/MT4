@@ -1,7 +1,7 @@
-#include <Novice.h>
-#include "Vector3.h"
 #include "Matrix4x4.h"
 #include "Quaternion.h"
+#include "Vector3.h"
+#include <Novice.h>
 const char kWindowTitle[] = "LE2B_30_ヤマモト_ルナ";
 const int kRowHeight = 20;
 // Quaternion表示
@@ -24,8 +24,6 @@ Vector3 Transform(const Vector3& vector, const Matrix4x4& matrix) {
 	return result;
 }
 
-Quaternion Slerp(const Quaternion& q0, const Quaternion& q1, float t);
-
 // Windowsアプリでのエントリーポイント(main関数)
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
@@ -35,7 +33,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	// キー入力結果を受け取る箱
 	char keys[256] = {0};
 	char preKeys[256] = {0};
-	
+
 	Quaternion rotation0 = Quaternion::MakeRotateAxisAngleQuatenion({0.71f, 0.71f, 0.0f}, 0.3f);
 
 	Quaternion rotation1 = Quaternion::MakeRotateAxisAngleQuatenion({0.71f, 0.0f, 0.71f}, 3.141592f);
@@ -109,20 +107,3 @@ void MatrixScreenPrintf(int x, int y, const Matrix4x4& matrix, const char* label
 // Vector3表示
 void VectorScreenPrintf(int x, int y, const Vector3& vector, const char* label) { Novice::ScreenPrintf(x, y, "%6.2f %6.2f %6.2f %s", vector.x, vector.y, vector.z, label); }
 
-Quaternion Slerp(const Quaternion& q0, const Quaternion& q1, float t) {
-	Quaternion end = q1;
-	float dot=Quaternion::Dot(q0,end);
-	if (dot < 0.0f) {
-		end.x=-end.x;
-		end.y=-end.y;
-		end.z=-end.z;
-		dot = -dot;
-	}
-
-	float theta = std::acos(dot);
-
-	float scale0 = std::sin((1.0f - t) * theta) / std::sin(theta);
-	float scale1 = std::sin(t * theta) / std::sin(theta);
-
-	return {scale0 * q0.x + scale1 * end.x, scale0 * q0.y + scale1 * end.y, scale0 * q0.z + scale1 * end.z, scale0 * q0.w + scale1 * end.w};
-}

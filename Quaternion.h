@@ -45,3 +45,6 @@ public:
 // fromからtoへ回転させる行列
 Matrix4x4 DirectionToDirection(const Vector3& from, const Vector3& to);
 
+// 補間
+Quaternion Slerp(const Quaternion& q0, const Quaternion& q1, float t);
+
